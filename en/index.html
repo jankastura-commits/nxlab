@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NXLab.ai — Partner for meaningful AI adoption</title>
-  <meta name="description" content="We help companies use AI wisely — from idea to implementation. Without hype, with a focus on security, trust and measurable value.">
+  <title>NX Lab - the NOVIDA42 app workshop</title>
+  <meta name="description" content="NX Lab is the development workshop of NOVIDA42. We build apps with AI: Nákupníček, Kitty and Koulovačka.">
   <link rel="canonical" href="https://nxlab.ai/en/">
   <link rel="alternate" hreflang="cs" href="https://nxlab.ai/">
   <link rel="alternate" hreflang="en" href="https://nxlab.ai/en/">
@@ -15,16 +15,10 @@
   <script src="/scripts/consent.js" defer></script>
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
   <style>
-    html{scroll-behavior:smooth}
-    .container{max-width:1200px}
-    .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1960&auto=format&fit=crop') center/cover no-repeat;z-index:0}
-    .hero-overlay{position:absolute;inset:0;background:radial-gradient(85% 65% at 18% 12%,rgba(30,58,138,.55)0%,rgba(49,46,129,.78)45%,rgba(15,23,42,.88)100%),linear-gradient(180deg,rgba(15,23,42,.75)0%,rgba(15,23,42,.9)100%);z-index:0}
-    .hero-anim{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;mix-blend:screen;background-image:repeating-linear-gradient(115deg,rgba(37,99,235,.22)0,rgba(37,99,235,.22)2px,transparent 2px,transparent 120px),repeating-linear-gradient(65deg,rgba(99,102,241,.18)0,rgba(99,102,241,.18)1px,transparent 1px,transparent 140px);background-size:900px 900px,1100px 1100px;background-position:0 0,0 0;animation:lines 18s linear infinite}
-    @keyframes lines{to{background-position:900px 0,-1100px 0}}
-    .btn-gradient{background-image:linear-gradient(135deg,#1e40af,#3b82f6)}
-    .btn-gradient:hover{filter:brightness(1.06)}
+    .container{max-width:1100px}
+    .hero{background:radial-gradient(85% 65% at 18% 12%,rgba(30,58,138,.9)0%,rgba(49,46,129,.95)45%,#0f172a 100%)}
   </style>
 </head>
 
@@ -35,156 +29,71 @@
     <a href="/en/" class="flex items-baseline gap-1 font-extrabold tracking-tight text-[22px]">
       <span class="text-slate-900">nxlab</span><span class="text-blue-500">.</span><span class="text-blue-500">ai</span>
     </a>
-    <nav class="hidden md:flex items-center gap-6 text-[14px] text-slate-700 relative">
-      <a href="#what" class="hover:text-slate-900">What we do</a>
-      <a href="#services" class="hover:text-slate-900">Services</a>
-      <a href="#how" class="hover:text-slate-900">How we work</a>
-      <a href="#why" class="hover:text-slate-900">Why us</a>
-      <div class="nav-projects relative inline-block">
-        <button class="hover:text-slate-900 inline-flex items-center gap-1">Projects
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div class="nav-projects-menu hidden absolute left-0 mt-2 w-48 bg-white shadow-lg border border-slate-200 rounded-md z-50">
-          <a href="/en/alfred/" class="block px-4 py-2 text-slate-700 hover:bg-slate-50">Alfred</a>
-          <a href="/en/smartlawyer/" class="block px-4 py-2 text-slate-700 hover:bg-slate-50">SmartLawyer</a>
-        </div>
-      </div>
-      <a href="/careers/" class="hover:text-slate-900 font-medium">Careers</a>
-      <a href="#contact" class="rounded-md btn-gradient text-white px-4 py-2">Contact</a>
-      <a href="/" class="text-slate-600 hover:text-slate-900" hreflang="cs">CZ</a>
+    <nav class="flex items-center gap-5 text-[14px] text-slate-700">
+      <a href="#appky" class="hover:text-slate-900">Apps</a>
+      <a href="#kontakt" class="hover:text-slate-900">Contact</a>
+      <a href="/" class="text-slate-500 hover:text-slate-900" hreflang="cs">CZ</a>
     </nav>
-
-    <button id="menu-toggle" class="md:hidden flex flex-col justify-center w-8 h-8 relative focus:outline-none group" aria-label="Menu">
-      <span class="absolute w-6 h-[2px] bg-slate-800 rounded transition-all duration-300 origin-center"></span>
-      <span class="absolute w-6 h-[2px] bg-slate-800 rounded transition-all duration-300 origin-center translate-y-[8px]"></span>
-      <span class="absolute w-6 h-[2px] bg-slate-800 rounded transition-all duration-300 origin-center -translate-y-[8px]"></span>
-    </button>
-  </div>
-
-  <div id="mobile-menu"
-    class="md:hidden hidden flex-col bg-white/98 backdrop-blur border-t border-slate-200 shadow-lg text-[16px] text-slate-800 opacity-0 -translate-y-3 transition-all duration-300 rounded-b-2xl">
-    <a href="#what" class="block px-6 py-3 border-b border-slate-100 hover:bg-slate-50">What we do</a>
-    <a href="#services" class="block px-6 py-3 border-b border-slate-100 hover:bg-slate-50">Services</a>
-    <a href="#how" class="block px-6 py-3 border-b border-slate-100 hover:bg-slate-50">How we work</a>
-    <a href="#why" class="block px-6 py-3 border-b border-slate-100 hover:bg-slate-50">Why us</a>
-    <a href="/en/alfred/" class="block px-6 py-3 border-b border-slate-100 hover:bg-slate-50">Alfred</a>
-    <a href="/en/smartlawyer/" class="block px-6 py-3 border-b border-slate-100 hover:bg-slate-50">SmartLawyer</a>
-    <a href="#contact" class="block px-6 py-3 border-b border-slate-100 hover:bg-slate-50">Contact</a>
-    <a href="/" class="block px-6 py-3 border-b border-slate-100 hover:bg-slate-50" hreflang="cs">CZ</a>
   </div>
 </header>
 
-<section class="relative">
-  <div class="hero-bg"></div><div class="hero-overlay"></div><div class="hero-anim"></div>
-  <div class="relative z-10 container mx-auto px-4 lg:px-6 py-12 lg:py-16 flex flex-col items-start justify-center min-h-[52vh]">
-    <div class="max-w-3xl text-white">
-      <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight">We help companies use AI wisely.</h1>
-      <p class="mt-3 text-lg text-slate-200">We identify where AI saves time and improves quality. No jargon — just practical, secure, brand-respecting solutions.</p>
-      <div class="mt-4 flex flex-wrap gap-3"><a href="#contact" class="rounded-md btn-gradient text-white px-5 py-3 font-medium">Book an intro call</a></div>
-      <p class="mt-3 text-sm text-slate-300">NDA guaranteed • Your data stays yours • On-prem possible</p>
-    </div>
+<section class="hero text-white">
+  <div class="container mx-auto px-4 lg:px-6 py-16 lg:py-20">
+    <p class="text-sm uppercase tracking-wider text-blue-200">The NOVIDA42 app workshop</p>
+    <h1 class="mt-3 text-4xl lg:text-5xl font-extrabold leading-tight max-w-3xl">This is where we build our apps with AI.</h1>
+    <p class="mt-4 text-lg text-slate-200 max-w-2xl">At NX Lab we design and build our own apps for everyday life: shared shopping for a party, splitting costs in a group and a game for kids. You will find them all here. The apps are in Czech.</p>
   </div>
 </section>
 
 <main>
-  <section id="what" class="bg-white">
+  <section id="appky" class="bg-white">
     <div class="container mx-auto px-4 lg:px-6 py-14">
-      <h2 class="text-2xl lg:text-3xl font-bold">What we do</h2>
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div><h3 class="text-[17px] font-semibold">We turn documents into summaries</h3><p class="text-slate-600">Actionable insights from manuals, contracts, and research.</p></div>
-        <div><h3 class="text-[17px] font-semibold">We turn meetings into tasks</h3><p class="text-slate-600">Transcripts, summaries, and to-dos — straight to email or CRM.</p></div>
-        <div><h3 class="text-[17px] font-semibold">We turn processes into automations</h3><p class="text-slate-600">Integrations with your tools to reduce manual work.</p></div>
-        <div><h3 class="text-[17px] font-semibold">We turn knowledge bases into answers</h3><p class="text-slate-600">Clear answers with source links — internally or for customers.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" class="bg-slate-50">
-    <div class="container mx-auto px-4 lg:px-6 py-14">
-      <h2 class="text-2xl lg:text-3xl font-bold">Our Services</h2>
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-semibold">🧭 AI Audit & Tailored Ideas</h3>
-          <p class="text-slate-600 mt-2"><strong>For:</strong> Companies that want to start with AI.</p>
-          <p class="text-slate-600"><strong>You get:</strong> Workshop, opportunity analysis, proposal of specific solutions.</p>
-          
-        </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-semibold">⚙️ First AI Agent or Automation</h3>
-          <p class="text-slate-600 mt-2"><strong>For:</strong> Companies with a specific challenge (e.g., contract summarization, email replies).</p>
-          <p class="text-slate-600"><strong>You get:</strong> MVP agent, documentation, training.</p>
-          
-        </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-semibold">🧠 AI Copilot for the Team</h3>
-          <p class="text-slate-600 mt-2"><strong>For:</strong> Teams that want to use AI daily in their work.</p>
-          <p class="text-slate-600"><strong>You get:</strong> Private AI chat over your data, tool integrations.</p>
-          
-        </div>
-        <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm">
-          <h3 class="text-lg font-semibold">📞 AI Partner on Call</h3>
-          <p class="text-slate-600 mt-2"><strong>For:</strong> Companies that want an AI partner on demand.</p>
-          <p class="text-slate-600"><strong>You get:</strong> Regular support, consultations, small enhancements.</p>
-          
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how" class="bg-slate-50">
-    <div class="container mx-auto px-4 lg:px-6 py-14">
-      <h2 class="text-2xl lg:text-3xl font-bold">How we work</h2>
+      <h2 class="text-2xl lg:text-3xl font-bold">Apps</h2>
       <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div><p class="text-[12px] uppercase tracking-wider text-slate-500">Step 1</p><p class="mt-2 font-semibold">Consultation</p><p class="text-slate-600">We learn about your context, goals, and current challenges.</p></div>
-        <div><p class="text-[12px] uppercase tracking-wider text-slate-500">Step 2</p><p class="mt-2 font-semibold">Proposal & mini-prototype</p><p class="text-slate-600">We outline the approach and show a quick demo.</p></div>
-        <div><p class="text-[12px] uppercase tracking-wider text-slate-500">Step 3</p><p class="mt-2 font-semibold">Implementation</p><p class="text-slate-600">We build, integrate, and train your team.</p></div>
+
+        <a href="https://nakupnicek.app" class="block p-6 bg-white rounded-xl border border-slate-200 shadow-sm hover:border-slate-400 transition">
+          <h3 class="text-lg font-semibold">Nákupníček</h3>
+          <p class="mt-2 text-slate-600">Shared shopping for a cottage weekend or a party. Guests add what they want, one person shops and the app splits the bill.</p>
+          <p class="mt-4 font-medium text-blue-600">nakupnicek.app &rarr;</p>
+        </a>
+
+        <a href="https://mykitty.app" class="block p-6 bg-white rounded-xl border border-slate-200 shadow-sm hover:border-slate-400 transition">
+          <h3 class="text-lg font-semibold">Kitty <span class="ml-1 align-middle text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">coming soon</span></h3>
+          <p class="mt-2 text-slate-600">Shared group expenses on a trip or at the pub. The app works out who owes whom.</p>
+          <p class="mt-4 font-medium text-blue-600">mykitty.app &rarr;</p>
+        </a>
+
+        <a href="https://koulovacka.netlify.app" class="block p-6 bg-white rounded-xl border border-slate-200 shadow-sm hover:border-slate-400 transition">
+          <h3 class="text-lg font-semibold">Koulovačka <span class="ml-1 align-middle text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">test version</span></h3>
+          <p class="mt-2 text-slate-600">A snowball fight for two players on one tablet or phone, for kids aged 6 and up. No ads and no data collection.</p>
+          <p class="mt-4 font-medium text-blue-600">Play &rarr;</p>
+        </a>
+
       </div>
     </div>
   </section>
 
-  <section id="why" class="bg-white">
-    <div class="container mx-auto px-4 lg:px-6 py-14">
-      <h2 class="text-2xl lg:text-3xl font-bold">Why us</h2>
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div><p class="font-semibold">Human-first, brand-aware</p><p class="text-slate-600">Clear communication, refined outputs, great UX.</p></div>
-        <div><p class="font-semibold">Trust and confidentiality</p><p class="text-slate-600">NDA, auditability, and access control built-in.</p></div>
-        <div><p class="font-semibold">From idea to delivery</p><p class="text-slate-600">We don’t just propose — we build and deploy.</p></div>
-      </div>
+  <section class="bg-slate-50">
+    <div class="container mx-auto px-4 lg:px-6 py-10">
+      <p class="text-slate-700"><strong>AI for your company - Honza Kaštura.</strong> AI consulting for smaller companies is done by Honza Kaštura under his own name. His website is on the way.</p>
     </div>
   </section>
 
-  <section id="contact" class="bg-slate-50">
+  <section id="kontakt" class="bg-white">
     <div class="container mx-auto px-4 lg:px-6 py-14">
       <h2 class="text-2xl lg:text-3xl font-bold">Contact</h2>
-      <div class="max-w-2xl">
-        <p class="mt-2 text-slate-600">Write a few sentences about your goal and let’s schedule a short call.</p>
-        <form name="contact-en" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/en/thanks" class="mt-6 grid gap-4">
-          <input type="hidden" name="form-name" value="contact-en">
-          <p class="hidden"><label>Leave this empty: <input name="bot-field"></label></p>
-          <div class="grid md:grid-cols-2 gap-4">
-            <input class="rounded-md border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-violet-600" name="name" placeholder="Name" required>
-            <input class="rounded-md border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-violet-600" name="email" placeholder="Email" type="email" required>
-          </div>
-          <input class="rounded-md border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-violet-600" name="company" placeholder="Company (optional)">
-          <textarea class="rounded-md border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-violet-600" name="message" placeholder="How can we help?" rows="4" required></textarea>
-          <button class="rounded-md btn-gradient text-white px-5 py-3 font-medium w-max">Send</button>
-          <p class="text-xs text-slate-500">How we handle the data from this form is described in our <a href="/en/privacy/" class="underline hover:text-slate-700">Privacy Policy</a>.</p>
-        </form>
-      </div>
+      <p class="mt-3 text-slate-600 max-w-2xl">Questions about the apps and about privacy: <a href="mailto:podpora@nxlab.ai" class="text-blue-600 underline">podpora@nxlab.ai</a></p>
     </div>
   </section>
 </main>
 
 <footer class="bg-[#0b1120] border-t border-slate-800 text-slate-300">
   <div class="container mx-auto px-4 lg:px-6 py-10 text-sm">
-    <div class="grid md:grid-cols-3 gap-8">
-      <div><p class="font-semibold text-white">nxlab.ai</p><p class="mt-2 text-slate-400">AI partner for medium and large businesses.</p><p class="mt-3 text-xs leading-relaxed text-slate-500">Operated by NOVIDA42 s.r.o., Rostoklaty 191, 281 71 Rostoklaty, Czech Republic, Company ID (IČO) 19593937. Registered in the Commercial Register kept by the Municipal Court in Prague, Section C, File 388935.</p></div>
-      <div><p class="font-semibold text-white">Navigation</p>
-        <ul class="mt-2 space-y-1">
-          <li><a href="#what" class="hover:text-white">What we do</a></li>
-          <li><a href="#services" class="hover:text-white">Services</a></li>
-          <li><a href="#contact" class="hover:text-white">Contact</a></li>
-        </ul>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <p class="font-semibold text-white">NX Lab</p>
+        <p class="mt-2 text-slate-400">The app workshop of NOVIDA42 s.r.o.</p>
+        <p class="mt-3 text-xs leading-relaxed text-slate-500">Operated by NOVIDA42 s.r.o., No. 191, 281 71 Rostoklaty, Czech Republic, Company ID (IČO) 19593937, VAT ID CZ19593937. Registered in the Commercial Register kept by the Municipal Court in Prague, Section C, File 388935. Contact: <a href="mailto:info@novida42.cz" class="underline hover:text-white">info@novida42.cz</a>, <a href="https://novida42.cz" class="underline hover:text-white">novida42.cz</a></p>
       </div>
       <div><p class="font-semibold text-white">Legal</p>
         <ul class="mt-2 space-y-1">
@@ -194,29 +103,11 @@
         </ul>
       </div>
     </div>
-    <div class="mt-6 border-t border-slate-800 pt-5 flex items-center justify-between">
-      <p>© 2026 nxlab.ai</p><p class="text-slate-500">EU hosting • NDA • On-prem on request</p>
+    <div class="mt-6 border-t border-slate-800 pt-5">
+      <p>&copy; 2026 NOVIDA42 s.r.o.</p>
     </div>
   </div>
 </footer>
-
-<script>
-const toggle=document.getElementById("menu-toggle");
-const menu=document.getElementById("mobile-menu");
-let open=false;
-
-toggle.addEventListener("click",()=>{open=!open;
-  if(open){menu.classList.remove("hidden");setTimeout(()=>{menu.style.opacity="1";menu.style.transform="translateY(0)"},10);}
-  else{menu.style.opacity="0";menu.style.transform="translateY(-12px)";setTimeout(()=>menu.classList.add("hidden"),250);}
-});
-
-const projects=document.querySelector(".nav-projects");
-const dropdown=document.querySelector(".nav-projects-menu");
-let hideTimeout;
-
-projects.addEventListener("mouseenter",()=>{clearTimeout(hideTimeout);dropdown.classList.remove("hidden");});
-projects.addEventListener("mouseleave",()=>{hideTimeout=setTimeout(()=>{dropdown.classList.add("hidden");},200);});
-</script>
 
 </body>
 </html>

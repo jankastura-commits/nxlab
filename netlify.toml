@@ -1,12 +1,45 @@
 [build]
   publish = "."
 
+# Stránky dřívější nabídky služeb vedou na hlavní stránku dílny
 [[redirects]]
-  from = "/thanks"
-  to = "/thanks.html"
-  status = 200
+  from = "/en/alfred/*"
+  to = "/en/"
+  status = 301
+  force = true
 
 [[redirects]]
-  from = "/en/thanks"
-  to = "/en/thanks.html"
-  status = 200
+  from = "/en/smartlawyer/*"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/thanks*"
+  to = "/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/alfred/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/smartlawyer/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/careers/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thanks*"
+  to = "/"
+  status = 301
+  force = true
